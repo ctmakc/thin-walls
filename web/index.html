@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a18">
+<title>Thin Walls: a night round the house can hear</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<section id="intro" class="porch">
+  <div class="street">
+    <canvas id="porch" role="img" aria-label="Winter night, an old brick walk-up, a long-eared shadow in the stair window"></canvas>
+    <h1><span>Thin</span><span>Walls</span></h1>
+    <p>A house spirit lives here. He can hear your heart.</p>
+  </div>
+  <div class="terms">
+    <strong class="public">Your camera reads your pulse and breathing while a round runs. Nothing is saved.</strong>
+    <ul>
+      <li><b>Where the picture goes.</b> From this tab to a program on your own computer, and into the Presage SmartSpectra SDK there. No video or readings are written to disk.</li>
+      <li><b>What goes online.</b> SmartSpectra contacts Presage's service to check the API key and count usage. SDK telemetry is off.</li>
+      <li><b>Stop any time.</b> The button is on screen for the whole round and turns the camera off.</li>
+      <li><b>This is a game.</b> It is not a medical device and says nothing about your health.</li>
+    </ul>
+    <p class="small">Two minutes. Face the light, sit at arm's length, head and chest in the picture. Sound on.</p>
+    <div class="act">
+      <p id="status" role="status"></p>
+      <button id="start" class="go" type="button">I agree, turn on the camera</button>
+    </div>
+  </div>
+</section>
+
+<section id="live" hidden>
+  <div class="scene">
+    <canvas id="scene" role="img" aria-label="The house, printed in ink. The lantern beats with your pulse and the walls move with your breath."></canvas>
+    <p id="room" class="room"></p>
+    <p id="label" class="label" hidden></p>
+    <div id="held" hidden>
+      <h2 id="heldFix"></h2>
+      <p id="heldRu" lang="ru"></p>
+      <p class="small">The clock is stopped until there is a real reading.</p>
+    </div>
+  </div>
+  <canvas id="cloth" width="800" height="120" role="img" aria-label="Your breathing, cross-stitched in red as it happens"></canvas>
+  <p id="say" role="status" aria-live="polite"><span id="en"></span><span id="ru" lang="ru"></span></p>
+  <div class="you">
+    <video id="video" muted playsinline autoplay aria-label="Your camera"></video>
+    <dl><div><dt id="pulseNote">pulse</dt><dd id="pulse">&ndash;</dd></div><div><dt id="breathNote">breaths</dt><dd id="breath">&ndash;</dd></div></dl>
+    <button id="stop" type="button">Stop, camera off</button>
+  </div>
+</section>
+
+<section id="done" class="after" hidden>
+  <h2 id="doneTitle"></h2>
+  <canvas id="towel" role="img" aria-label="The whole round as one piece of embroidery: breathing in red, pulse in black"></canvas>
+  <p class="small">Your round, left to right. Red is your breathing. Black is your pulse above your own rest.</p>
+  <p id="doneText" role="status"></p>
+  <div class="row"><button id="again" class="go" type="button">Go round again</button></div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

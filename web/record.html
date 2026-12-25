@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1a18">
+<title>Thin Walls: запись раунда</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<section id="intro" class="porch">
+  <div class="street">
+    <canvas id="porch" role="img" aria-label="Зимняя ночь, старый кирпичный дом, в окне лестницы тень с длинными ушами"></canvas>
+    <h1><span>Thin</span><span>Walls</span></h1>
+    <p data-ru="В доме живет домовой. Он слышит ваш пульс." data-en="A house spirit lives here. He can hear your heart."></p>
+  </div>
+  <div class="terms">
+    <button id="lang" class="lang" type="button">English</button>
+    <strong class="public" data-ru="Ролик с вашим лицом сохранится на нашем сервере и войдет в публичную заявку на конкурс." data-en="The video with your face will be saved on our server and published in a public contest entry."></strong>
+    <ul>
+      <li data-ru="<b>Что в ролике.</b> Игра, ваше лицо, пульс и дыхание. Страница сама отправит его нам после раунда. Микрофон не включается." data-en="<b>What is in it.</b> The game, your face, your pulse and breathing. The page sends it to us by itself after the round. The microphone stays off."></li>
+      <li data-ru="<b>Кадры с камеры</b> идут по защищенному соединению через Cloudflare на наш сервер. Там Presage SmartSpectra SDK считает по ним пульс и дыхание. Отдельно от ролика кадры и показания не хранятся, ИИ-сервисы их не получают." data-en="<b>Camera frames</b> travel over HTTPS through Cloudflare to our server, where the Presage SmartSpectra SDK reads pulse and breathing from them. Apart from the video, no frames or readings are kept. No AI service gets them."></li>
+      <li data-ru="<b>Передумали.</b> Кнопка «Остановить и не отправлять» выключит камеру и удалит запись. Если уйти со страницы посреди раунда, он закончится, и страница спросит, отправлять ли ролик. Уже отправленный ролик удалим по вашей просьбе." data-en="<b>Changed your mind?</b> &quot;Stop, do not send&quot; turns the camera off and deletes the recording. If you leave the page mid-round, the round ends and the page asks whether to send the video. Ask us and we delete a video already sent."></li>
+      <li data-ru="<b>Копия</b> лежит в этом браузере, пока ролик не дойдет до нас, потом удаляется." data-en="<b>A copy</b> stays in this browser until the video reaches us, then it is deleted."></li>
+      <li data-ru="<b>Кому можно.</b> Вам есть 18, перед камерой только вы и вы согласны на публикацию. Это игра, о здоровье она ничего не говорит." data-en="<b>Who can play.</b> You are 18 or older, you are the only person on camera and you agree to publication. This is a game and says nothing about your health."></li>
+    </ul>
+    <p class="small" data-ru="Две минуты. Сядьте лицом к свету, телефон на опору, на расстоянии вытянутой руки. В кадре голова и грудь. Включите звук." data-en="Two minutes. Face the light, prop the phone at arm's length, head and chest in the picture. Sound on."></p>
+    <div class="act">
+      <p id="status" role="status"></p>
+      <button id="start" class="go" type="button" disabled data-ru="Принимаю, включить камеру" data-en="I agree, turn on the camera"></button>
+    </div>
+  </div>
+</section>
+
+<section id="live" hidden>
+  <div class="scene">
+    <canvas id="scene" role="img" aria-label="The house, printed in ink. The lantern beats with your pulse and the walls move with your breath."></canvas>
+    <p id="room" class="room"></p>
+    <p id="label" class="label" hidden></p>
+    <div id="held" hidden>
+      <h2 id="heldFix"></h2>
+      <p id="heldRu" lang="ru"></p>
+      <p class="small" data-ru="Часы стоят, пока нет настоящих показаний." data-en="The clock is stopped until there is a real reading."></p>
+    </div>
+  </div>
+  <canvas id="cloth" width="800" height="120" role="img" aria-label="Your breathing, cross-stitched in red as it happens"></canvas>
+  <p id="say" role="status" aria-live="polite"><span id="en"></span><span id="ru" lang="ru"></span></p>
+  <div class="you">
+    <video id="video" muted playsinline autoplay aria-label="Your camera"></video>
+    <dl><div><dt id="pulseNote">pulse</dt><dd id="pulse">&ndash;</dd></div><div><dt id="breathNote">breaths</dt><dd id="breath">&ndash;</dd></div></dl>
+    <button id="stop" type="button" data-ru="Остановить и не отправлять" data-en="Stop, do not send"></button>
+  </div>
+</section>
+
+<section id="done" class="after" hidden>
+  <h2 id="doneTitle" data-ru="Отправляю ролик" data-en="Sending the video"></h2>
+  <canvas id="towel" role="img" aria-label="Весь раунд одной вышивкой: дыхание красным, пульс черным" hidden></canvas>
+  <p id="towelNote" class="small" hidden data-ru="Это ваш раунд: дыхание красным, пульс выше вашего покоя черным." data-en="This is your round: breath in red, pulse above your own rest in black."></p>
+  <p id="doneText" role="status" data-ru="Не закрывайте страницу." data-en="Keep this page open."></p>
+  <progress id="bar" max="1" value="0"></progress>
+  <div class="row">
+    <button id="sendKept" class="go" type="button" hidden data-ru="Отправить" data-en="Send it"></button>
+    <button id="dropKept" type="button" hidden data-ru="Удалить запись" data-en="Delete it"></button>
+    <button id="again" class="go" type="button" hidden data-ru="Еще раунд" data-en="Another round"></button>
+    <a id="copy" class="button" hidden data-ru="Сохранить копию себе" data-en="Save a copy"></a>
+  </div>
+</section>
+<script type="module" src="record.js"></script>
+</body>
+</html>

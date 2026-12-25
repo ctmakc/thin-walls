@@ -1,0 +1,28 @@
+{
+  "name": "thin-walls",
+  "version": "1.0.0",
+  "description": "A night round the house can hear: a browser game driven by Presage SmartSpectra pulse and breathing",
+  "main": "server/server.mjs",
+  "scripts": {
+    "start": "node --env-file=.env server/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:clip": "node --env-file=.env scripts/check-clip.mjs",
+    "record-server": "node --env-file=.env.record server/public.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/londrina-solid": "^5.3.1",
+    "@fontsource/sofia-sans": "^5.3.1",
+    "@julusian/jpeg-turbo": "^3.2.0",
+    "@smartspectra/node-sdk": "^3.5.0",
+    "koffi": "^2.16.4",
+    "ws": "^8.23.4"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
